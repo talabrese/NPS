@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="ecb20ce0933632102378f60d2603d609" label="NPS Request" max_length="40" name="x_snc_nps_1_request" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Summary" mandatory="true" max_length="160" name="short_description" type="string"/>
+        <element choice="1" label="Department" max_length="40" name="department" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Communications Department" sequence="3" value="communications"/>
+                <element inactive_on_update="false" label="Deck Department" sequence="0" value="deck"/>
+                <element inactive_on_update="false" label="Medical Department" sequence="4" value="medical"/>
+                <element inactive_on_update="false" label="Engineering Department" sequence="1" value="engineering"/>
+                <element inactive_on_update="false" label="Supply Department" sequence="5" value="supply"/>
+                <element inactive_on_update="false" label="Navigation Department" sequence="2" value="navigation"/>
+                <element inactive_on_update="false" label="Administration Department" sequence="6" value="administration"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Requested Completion Date" max_length="40" name="requested_completion_date" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" label="Requested For" max_length="100" name="requested_for" type="string"/>
+        <element choice="3" default="draft" label="State" max_length="40" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In Review" sequence="2" value="in_review"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="6" value="cancelled"/>
+                <element inactive_on_update="false" label="Approved" sequence="3" value="approved"/>
+                <element inactive_on_update="false" label="Draft" sequence="0" value="draft"/>
+                <element inactive_on_update="false" label="In Progress" sequence="4" value="in_progress"/>
+                <element inactive_on_update="false" label="Submitted" sequence="1" value="submitted"/>
+                <element inactive_on_update="false" label="Completed" sequence="5" value="completed"/>
+            </choice>
+        </element>
+        <element choice="1" label="Request Type" mandatory="true" max_length="40" name="request_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Logistics Request" sequence="5" value="logistics"/>
+                <element inactive_on_update="false" label="Maintenance Request" sequence="1" value="maintenance"/>
+                <element inactive_on_update="false" label="Personnel Request" sequence="2" value="personnel"/>
+                <element inactive_on_update="false" label="Training Request" sequence="3" value="training"/>
+                <element inactive_on_update="false" label="Supply Request" sequence="0" value="supply"/>
+                <element inactive_on_update="false" label="Equipment Request" sequence="4" value="equipment"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Estimated Cost" max_length="50" name="estimated_cost" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Description" max_length="4000" name="description" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Urgency Justification" max_length="1000" name="urgency_justification" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Request Number" max_length="40" name="number" read_only="true" type="string"/>
+        <element choice="1" default="medium" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+                <element inactive_on_update="false" label="Urgent" sequence="3" value="urgent"/>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+            </choice>
+        </element>
+    </element>
+</database>
